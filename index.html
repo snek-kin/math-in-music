@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Математика в музыке</title>
+<meta name="description" content="Интерактивная презентация: почему музыка держится на узорах.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0620'/><path d='M3 16q4-13 8.700 0t8.700 0 8.700 0' fill='none' stroke='%2338e1ff' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div>
+  <div id="photo"></div>
+  <canvas id="field" width="1920" height="1080" aria-hidden="true"></canvas>
+  <canvas id="fx" width="1920" height="1080" aria-hidden="true"></canvas>
+
+  <main id="slides">
+
+    <!-- 1 -->
+    <section id="s-title" data-glow="#4a1fb8,#0f5f9c">
+      <h1>Математика<br>в музыке</h1>
+      <div class="authors">
+        <p class="by">Выполнили:</p>
+        <p>Ерешеев Алинур <span>ПИ-2-26</span></p>
+        <p>Ашимжанов Артур <span>ПИ-2-26</span></p>
+        <p>Исмаилов Эльдияр <span>ПИ-1-26</span></p>
+      </div>
+      <button id="begin" class="play big">Начать со звуком</button>
+    </section>
+
+    <!-- 2 -->
+    <section id="s-chills" data-steps="4" data-glow="#7a1f8f,#1b3fa8">
+      <h2 class="xl">Почему от музыки<br>бегут мурашки?</h2>
+      <div class="story">
+        <p data-at="1">Мозг всё время угадывает, что прозвучит дальше.</p>
+        <p data-at="2">Ждёт любимый момент. Дождался, и вот они, мурашки.</p>
+        <p data-at="3" class="punch">Угадать можно только узор.<br>А узоры изучает математика.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section data-fx="cos(nπx) · cos(mπy) = ± cos(mπx) · cos(nπy)|Выглядит страшно, зато именно эта формула рисует узор слева." id="s-sand" data-steps="4" data-glow="#8a5a12,#3a1a80">
+      <button id="plate" aria-label="Сменить узор"></button>
+      <div class="right">
+        <h2>Звук можно увидеть</h2>
+        <p>Насыпем песок на железную пластину и заставим её звучать.</p>
+        <p data-at="1">Песок убегает оттуда, где пластина дрожит, и складывается в узор.</p>
+        <p data-at="2">Другой звук рисует другой узор.</p>
+        <figure class="shot" data-at="3">
+          <img src="assets/img/chladni.jpg" alt="Цветной песок на пластине сложился в звезду">
+          <figcaption><b>Это настоящее фото.</b> Опыт придумал Эрнст Хладни больше 200 лет назад.<small>Фото: Carlos Andrés Reyes, CC BY 2.0</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section data-fx="1/4 + 1/4 + 1/8 + 1/8 + 1/4 = 1|Как ни режь, вместе куски должны дать целую пиццу." id="s-pizza" data-steps="5" data-glow="#a8431a,#5a1a70">
+      <div class="left">
+        <h2>Такт — это пицца</h2>
+        <p class="lead">Музыка нарезана на одинаковые куски. Один такой кусок называется тактом.</p>
+        <div class="cut">
+          <svg id="glyph" viewBox="0 0 130 190" aria-hidden="true"></svg>
+          <div><p class="big" id="cut-name"></p><p id="cut-say"></p></div>
+        </div>
+        <div class="tabs">
+          <button data-tab="0">Целая</button><button data-tab="1">Половинки</button><button data-tab="2">Четвертинки</button><button data-tab="3">Восьмушки</button><button data-tab="4">Вперемешку</button>
+        </div>
+      </div>
+      <svg id="pizza" viewBox="-460 -460 920 920" aria-label="Пицца, разрезанная на куски"></svg>
+    </section>
+
+    <!-- 5 -->
+    <section id="s-beat" data-steps="2" data-glow="#1a3fc0,#8f1f6a">
+      <svg id="wheel" viewBox="-460 -460 920 920" aria-label="Круг для сборки ритма"></svg>
+      <div class="right">
+        <h2>Собери свой бит</h2>
+        <p>Та же пицца, только кусочков шестнадцать. Закрась любой, и он зазвучит.</p>
+        <div class="legend" id="legend"></div>
+        <div class="tabs wrap" id="presets"></div>
+        <p class="punch sm" data-at="1">Есть узор, и хочется танцевать. Нет узора, и это просто шум.</p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section data-fx="60 секунд : 103 удара ≈ 0,58 секунды|Столько проходит между ударами в этой песне. Врачам нужно от 100 до 120 нажатий в минуту." id="s-heart" data-steps="3" data-glow="#b01840,#4a1590">
+      <div class="left">
+        <h2 class="xl">Песня, которая<br>спасает жизни</h2>
+        <div class="record" data-at="1">
+          <i class="vinyl"></i><img src="assets/img/beegees.jpg" alt="Группа Bee Gees, 1977 год">
+          <p><b>Bee Gees<br>«Stayin’ Alive»</b>Под этот хит 1977 года врачи учат делать массаж сердца.</p>
+        </div>
+        <div class="song" data-at="1"><button class="play big" id="song" data-main>Включить припев</button><small id="song-by">Отрывок: Apple Music</small></div>
+        <p class="punch sm" data-at="2">Темп не надо считать.<br>Достаточно петь про себя.</p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="s-melody" data-steps="3" data-glow="#14608f,#5a1fb0">
+      <h2 class="xl">Угадай мелодию</h2>
+      <svg id="contour" viewBox="0 0 1680 400" aria-hidden="true"></svg>
+      <div class="mel">
+        <button class="play big" data-main data-mel="0">Включить</button>
+        <div class="tabs" data-at="1"><button data-mel="-7">Ниже</button><button data-mel="7">Выше</button><button data-mel="x">Перемешать</button></div>
+      </div>
+      <p class="punch sm mel-say" data-at="2">Сдвинь узор целиком, и ты всё равно узнаешь песню. Сломай узор, и песни нет.</p>
+      <figure class="poster" data-at="1">
+        <img src="assets/img/beethoven.jpg" alt="Портрет Бетховена">
+        <figcaption><b>«К Элизе»</b>Людвиг ван Бетховен</figcaption>
+      </figure>
+    </section>
+
+    <!-- 8 -->
+    <section data-fx="следующий этаж = частота × 2|Струна дрожит вдвое быстрее, и мы слышим ту же ноту, только выше." id="s-spiral" data-steps="3" data-glow="#1f4fc0,#7a1f9f">
+      <div class="left">
+        <h2 class="xl">Ноты ходят<br>по кругу</h2>
+        <p class="lead">Их всего двенадцать, как чисел на&nbsp;часах.</p>
+        <p class="lead" data-at="1">Прошёл круг и попал на ту же ноту, только этажом выше.</p>
+        <p class="lead" data-at="2">Поэтому папа и ребёнок могут петь одну песню вместе: ноты те же, этажи разные.</p>
+      </div>
+      <div id="labels" aria-hidden="true"></div>
+    </section>
+
+    <!-- 9 -->
+    <section data-fx="весело 4 + 3, грустно 3 + 4|Столько клавиш шагаем от ноты к ноте в аккорде. Музыканты называют это мажором и минором." id="s-bday" data-steps="2" data-glow="#b87a12,#8f2f5a">
+      <div class="left">
+        <h2 class="xl">Как испортить<br>день рождения?</h2>
+        <div class="mood">
+          <button class="play big" data-main data-mood="happy">Весело</button>
+          <button class="play big blue" data-mood="sad">Грустно</button>
+        </div>
+        <div id="mood-keys"></div>
+        <p class="punch sm" data-at="1">Мы сдвинули всего две ноты на одну клавишу. Песня та же, а настроение другое.</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section data-fx="каждая клавиша ≈ предыдущая × 1,06|Точное число: корень 12-й степени из 2. Двенадцать таких шагов, и частота вырастает ровно вдвое." id="s-piano" data-glow="#2a2fb0,#0f6f8f">
+      <h2>Теперь твоя очередь</h2>
+      <p class="lead">Двенадцать клавиш, а дальше узор повторяется.</p>
+      <div class="bed"><div id="keys" class="keys"></div></div>
+      <button id="secret">Не нажимать!</button>
+    </section>
+
+    <!-- 11 -->
+    <section id="s-shazam" data-steps="3" data-glow="#0f55b8,#5a1fa0">
+      <div class="left">
+        <h2 class="xl">Как Shazam<br>узнаёт песню?</h2>
+        <p class="lead">Телефон превращает звук в&nbsp;картинку.</p>
+        <p class="lead" data-at="1">Оставляет только самые яркие точки. Получается созвездие.</p>
+        <p class="lead" data-at="2">И ищет такое же созвездие среди миллионов песен.</p>
+      </div>
+      <svg id="links" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <p id="found" data-at="2">Нашёл!</p>
+    </section>
+
+    <!-- 12 -->
+    <section id="s-end" data-steps="3" data-glow="#4a1fb8,#0f5f9c">
+      <h2 class="xl">Музыка держится<br>на узорах</h2>
+      <div class="sum" data-at="1">
+        <p><b>Ритм</b>делит время, как пиццу</p>
+        <p><b>Мелодия</b>живёт, пока цел её узор</p>
+        <p><b>Настроение</b>зависит от шага между нотами</p>
+      </div>
+      <p class="punch" data-at="1" id="last">Математика объясняет, как устроена песня.<br>А любить её приходится самим.</p>
+      <div id="thanks" data-at="2"><b data-t="Спасибо">Спасибо</b><span data-t="за внимание!">за внимание!</span></div>
+    </section>
+  </main>
+
+  <aside id="formula" aria-live="polite"><p></p><span></span></aside>
+
+  <nav id="ui" aria-label="Управление презентацией">
+    <i id="bar"></i>
+    <button id="prev">Назад</button>
+    <div class="mid">
+      <button id="music" aria-pressed="false" title="Музыка (M)">Музыка: выкл.</button>
+      <input type="range" id="vol" min="0" max="100" value="45" aria-label="Громкость музыки">
+      <span id="count">1 / 12</span>
+      <button id="fxbtn">Формула</button>
+      <button id="full" title="Полный экран (F)">На весь экран</button>
+    </div>
+    <button id="next">Дальше</button>
+  </nav>
+
+  <!-- Секретное пианино -->
+  <div id="grand" inert>
+    <canvas id="beams" width="1920" height="1080"></canvas>
+    <header>
+      <div class="tabs"><button data-size="real">Настоящий размер</button><button data-size="big">Крупные клавиши</button></div>
+      <div class="tabs"><span>Подсказать:</span><button data-song="Jingle Bells">Jingle Bells</button><button data-song="Ода к радости">Ода к радости</button><button data-song="К Элизе">К Элизе</button></div>
+      <button id="grand-close">Закрыть</button>
+    </header>
+    <p id="grand-hint">Ну вот, нажал. Теперь играй!</p>
+    <div class="bed"><div id="grand-keys" class="keys"></div></div>
+  </div>
+</div>
+<script src="assets/audio/piano-samples.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/field.js"></script>
+<script src="js/piano.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
